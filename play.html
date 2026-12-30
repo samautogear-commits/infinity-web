@@ -1,8 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta charset="utf-8"><!--iphone--><meta name="apple-mobile-web-app-title" content="INFINITY"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><script>
+/* iPhone: sound starts only when a finger is lifted, comes back after a call, and plays with the ring switch off; no zoom by accident */
+(()=>{const C=window.AudioContext||window.webkitAudioContext,all=[];if(C){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+const W=class extends C{constructor(...a){super(...a);this._off=false;all.push(this)}suspend(){this._off=true;return super.suspend()}resume(){this._off=false;return super.resume()}};window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;
+const go=()=>{for(const a of all)if(!a._off&&a.state!=='running'&&a.state!=='closed'){const p=C.prototype.resume.call(a);p&&p.catch&&p.catch(()=>{})}};for(const n of['touchend','click','keydown'])addEventListener(n,go,true);window.__snd=all}
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false})})()</script><!--/iphone-->
+		<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 		<title>INFINITY</title>
 		<style>
 html, body, #canvas {
@@ -94,7 +99,7 @@ body {
 <link rel="apple-touch-icon" href="play.apple-touch-icon.png"/>
 <link rel="manifest" href="play.manifest.json">
 
-	</head>
+	<!--phone--><script>window.PHONE={run:'ShiftLeft',big:['Hit','m0'],btn:[['Block','m2'],['Jump','Space'],['Use','KeyE'],['Dodge','AltLeft'],['Magic','KeyQ'],['Heal','KeyV'],['Lock','KeyG'],['Horse','KeyH']],top:[['Things','KeyI'],['Map','KeyM']],more:[['Sneak','ControlLeft'],['Drink 2','KeyB'],['Sword away','KeyR'],['View','KeyF'],['Spells','KeyP'],['Skills','KeyK'],['Journal','KeyJ'],['Friends','KeyC'],['Wait','KeyT'],['Yes','KeyY'],['No','KeyN'],['Echo','KeyZ'],['Moves','KeyX'],['Gun','wheel'],['Score','Tab']]}</script><script src="/phone.js?1"></script><!--/phone--></head>
 	<body>
 		<canvas id="canvas" role="application" aria-label="INFINITY, a 3D game for keyboard and mouse. The picture cannot be read by a screen reader.">
 			Your browser does not support the canvas tag.
